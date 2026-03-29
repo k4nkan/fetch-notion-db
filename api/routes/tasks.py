@@ -1,14 +1,18 @@
 """Task routes for the API."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from api.schemas.task import TaskResponse, TaskCreateRequest
 from api.services.notion_client import query_all_pages, create_page
 from api.mappers.task_mapper import (
     map_notion_page_to_task,
     map_task_create_to_notion_properties,
 )
+from api.dependencies import verify_api_key
 
-router = APIRouter(prefix="/api/tasks", tags=["tasks"])
+# dependencies=[...] applies the auth check to ALL routes in this router
+router = APIRouter(
+    prefix="/api/tasks", tags=["tasks"], dependencies=[Depends(verify_api_key)]
+)
 
 
 @router.get("", response_model=list[TaskResponse])
