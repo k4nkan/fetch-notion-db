@@ -22,7 +22,24 @@ def query_all_pages() -> list[dict]:
     next_cursor = None
 
     while True:
-        payload = {}
+        payload = {
+            "filter": {
+                "or": [
+                    {
+                        "property": "ステータス",
+                        "status": {
+                            "equals": "Not started"
+                        }
+                    },
+                    {
+                        "property": "ステータス",
+                        "status": {
+                            "equals": "In progress"
+                        }
+                    }
+                ]
+            }
+        }
         if next_cursor:
             payload["start_cursor"] = next_cursor
 
